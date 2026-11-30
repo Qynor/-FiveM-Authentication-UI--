@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>AUTHENTICATION by qynor</title>
+        <link rel="stylesheet" href="/src/assets/css/styles.css" />
+        <link rel="stylesheet" href="/src/assets/css/fonts.css" />
+        <script type="importmap">
+            {
+                "imports": {
+                    "vue": "https://unpkg.com/vue@3/dist/vue.esm-browser.js"
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <div id="app">
+            <div class="auth">
+                <div class="wrapper">
+                    <form novalidate @submit.prevent="onSubmit">
+                        <div class="form-header">
+                            <h1 class="title">{{ title }}</h1>
+                            <p class="description">Welcome to the *** ***</p>
+                        </div>
+                        <p v-if="errors.common" class="alert alert-error" role="alert">{{ errors.common }}</p>
+                        <p v-if="success" class="alert alert-success" role="status">{{ success }}</p>
+                        <div v-for="item in fields" :key="item.typeId" class="input-group">
+                            <span class="icon" :class="[item.name, { 'icon-error': errors[item.name] }]" aria-hidden="true" v-html="errors[item.name] ? '' : item.icon"></span>
+                            <label :for="item.typeId" :class="{ hidden: form[item.name] }">{{ item.label }}</label>
+                            <input
+                                :type="item.type"
+                                :id="item.typeId"
+                                :autocomplete="item.autocomplete"
+                                :class="{ invalid: errors[item.name] }"
+                                :aria-invalid="!!errors[item.name]"
+                                :aria-describedby="errors[item.name] ? item.typeId + '-error' : null"
+                                v-model="form[item.name]"
+                                @input="clearError(item.name)"
+                            />
+                        </div>
+                        <div class="wrap">
+                            <div class="checkbox-wrap">
+                                <div
+                                    class="checkbox"
+                                    :class="{ active: checkbox }"
+                                    role="checkbox"
+                                    tabindex="0"
+                                    :aria-checked="checkbox"
+                                    @click="toggleCheckbox"
+                                    @keydown.space.prevent="toggleCheckbox"
+                                    @keydown.enter.prevent="toggleCheckbox"
+                                ></div>
+                                <p class="checkbox-desc">{{ mode === 'login' ? 'Remember me' : 'I read a Rules' }}</p>
+                            </div>
+                            <a v-if="mode === 'login'" href="/forgot" class="link-forgot">I'm forgot my password</a>
+                        </div>
+                        <p v-if="errors.checkbox" class="error error-checkbox">{{ errors.checkbox }}</p>
+                        <button type="submit" class="btn submit" :disabled="loading">{{ loading ? "please wait..." : title }}</button>
+                        <button type="button" class="link-page" :disabled="loading" @click="switchMode()">{{ mode === 'login' ? " I don't have account " : " I have account " }}</button>
+                    </form>
+                </div>
+            </div>
+            <div class="character">
+                <img v-if="mode === 'login'" src="/src/assets/img/character.png" alt="" />
+                <img v-else src="/src/assets/img/character2.png" alt="" />
+            </div>
+        </div>
+        <script type="module" src="/src/assets/js/main.js"></script>
+    </body>
+</html>

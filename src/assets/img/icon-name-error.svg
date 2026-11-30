@@ -1,0 +1,12 @@
+<svg width="45" height="45" viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="45" height="45" rx="6" fill="url(#paint0_linear_13_208)" fill-opacity="0.25"/>
+<rect x="0.75" y="0.75" width="43.5" height="43.5" rx="5.25" stroke-width="1.5" stroke="#E92755" stroke-opacity="0.51"/>
+<circle cx="22" cy="18" r="3" stroke="#BF364F"/>
+<ellipse cx="22" cy="27" rx="6" ry="3" stroke="#BF364F"/>
+<defs>
+<linearGradient id="paint0_linear_13_208" x1="22.5" y1="0" x2="22.5" y2="45" gradientUnits="userSpaceOnUse">
+<stop stop-color="#B61B4A" stop-opacity="0.72"/>
+<stop offset="0.96875" stop-color="#7E2037" stop-opacity="0.53"/>
+</linearGradient>
+</defs>
+</svg>
