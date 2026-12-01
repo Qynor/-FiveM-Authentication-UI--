@@ -38,6 +38,17 @@
                                 v-model="form[item.name]"
                                 @input="clearError(item.name)"
                             />
+                            <div v-if="errors[item.name]" class="error-tooltip">
+                                <span class="warning-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 11 11" fill="none">
+                                    <path d="M5.5 0C2.464 0 0 2.46125 0 5.5C0 8.53875 2.464 11 5.5 11C8.536 11 11 8.53875 11 5.5C11 2.46125 8.536 0 5.5 0ZM6.05 7.7C6.05 8.00376 5.80376 8.25 5.5 8.25C5.19624 8.25 4.95 8.00376 4.95 7.7C4.95 7.39624 5.19624 7.15 5.5 7.15C5.80376 7.15 6.05 7.39624 6.05 7.7ZM6.05 5.5C6.05 5.80376 5.80376 6.05 5.5 6.05C5.19624 6.05 4.95 5.80376 4.95 5.5V3.3C4.95 2.99624 5.19624 2.75 5.5 2.75C5.80376 2.75 6.05 2.99624 6.05 3.3V5.5Z" fill="white"/>
+                                    </svg>
+                                </span>
+                                <div class="error-content">
+                                    <strong>Warning!</strong>
+                                    <span>{{ errors[item.name] }}</span>
+                                </div>
+                            </div>
                         </div>
                         <div class="wrap">
                             <div class="checkbox-wrap">

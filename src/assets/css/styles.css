@@ -114,6 +114,19 @@ body {
     height: 35px;
 }
 
+.icon.password.icon-error,
+.icon.confirm.icon-error {
+    background: url('/src/assets/img/icon-password-error.svg') no-repeat center / contain;
+    width: 35px;
+    height: 35px;
+}
+
+.icon.email.icon-error {
+    background: url('/src/assets/img/icon-email-error.svg') no-repeat center / contain;
+    width: 35px;
+    height: 35px;
+}
+
 input {
     background: rgba(63, 61, 89, 0.1);
     border: 2px solid #32314380;
@@ -278,6 +291,69 @@ label {
     border-top: none;
     border-right: none;
     cursor: pointer;
+}
+
+.error-tooltip {
+    position: absolute;
+    left: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: max-content;
+    max-width: 220px;
+    padding: 8px 12px;
+    background: #fff;
+    border-radius: 6px;
+    color: #222;
+    text-align: left;
+    z-index: 10;
+}
+
+.error-tooltip::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-right: 7px solid #fff;
+}
+
+.warning-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(90deg, #FF0230 100%, #E9002A 100%);
+    border-radius: 4px;
+}
+
+.error-content {
+    display: flex;
+    flex-direction: column;
+    text-align: flex-left;
+    gap: 2px;
+}
+
+.error-content strong {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 100%;
+    text-align: left;
+}
+
+.error-content span {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.105em;
+    text-align: left;
+    color: #000000;
+    white-space: nowrap;
 }
 
 @media (max-width: 768px) {
